@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Atencion;
+use App\Models\Cita;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,7 +19,10 @@ class AtencionFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'cita_id' => Cita::factory(),
+            'diagnostico' => fake()->sentence(),
+            'tratamiento' => fake()->sentence(),
+            'observaciones' => fake()->optional()->sentence(),
         ];
     }
 }

@@ -18,7 +18,26 @@ class PersonalMedicoFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'user_id' => null,
+            'dni' => fake()->unique()->numerify('########'),
+            'nombres' => fake()->firstName(),
+            'apellidos' => fake()->lastName() . ' ' . fake()->lastName(),
+            'especialidad' => fake()->randomElement([
+                'Medicina general',
+                'Obstetricia',
+                'Enfermería',
+                'Odontología',
+                'Pediatría',
+            ]),
+            'colegiatura' => fake()->unique()->numerify('#####'),
+            'activo' => true,
         ];
+    }
+
+    public function inactivo(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'activo' => false,
+        ]);
     }
 }
