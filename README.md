@@ -71,3 +71,21 @@ El Sistema Web de la Posta de Salud Comunitaria permitirá gestionar la informac
 ## Autor
 
 Germán Chillihuani Gonzalo – Cusco, Perú – 2026
+ 
+ ## Datos de prueba
+
+Para generar la base de datos con registros de prueba, ejecutar:
+
+```bash
+php artisan migrate:fresh --seed
+```
+
+### Usuarios de prueba
+
+| Usuario | Rol | Contraseña |
+|---|---|---|
+| admin@posta.test | administrador | password |
+| medico@posta.test | personal_medico | password |
+| recepcion@posta.test | recepcion | password |
+
+**Nota:** Estos usuarios son únicamente para el entorno de desarrollo y pruebas.
