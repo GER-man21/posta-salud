@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Posta de Salud')</title>
+    <title>@yield('titulo', 'Posta de Salud')</title>
 
     <style>
         * {
@@ -38,6 +38,10 @@
             margin: 0 12px;
         }
 
+        nav a:hover {
+            text-decoration: underline;
+        }
+
         main {
             max-width: 1100px;
             margin: 30px auto;
@@ -62,10 +66,11 @@
 
     <nav>
         <a href="{{ route('inicio') }}">Inicio</a>
+        <a href="{{ route('pacientes.index') }}">Pacientes</a>
     </nav>
 
     <main>
-        @yield('content')
+        @yield('contenido')
     </main>
 
     <footer>
